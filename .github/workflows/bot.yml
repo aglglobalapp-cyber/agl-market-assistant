@@ -1,0 +1,29 @@
+name: AGL Market Assistant (paper-track)
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'     # runs every 5 minutes (UTC)
+  workflow_dispatch: {}         # lets you run it manually from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install websocket-client
+      - run: python deriv_signal_bot.py
+        env:
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+      - name: Save results
+        run: |
+          git config user.name "agl-bot"
+          git config user.email "bot@agl.local"
+          git add signals.json
+          git commit -m "update signals" || echo "no change"
+          git push
