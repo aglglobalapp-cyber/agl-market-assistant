@@ -16,19 +16,39 @@ APP_ID   = os.environ.get("DERIV_APP_ID", "1089")   # public app id, market data
 WEBHOOK_URL = os.environ.get("WEBHOOK_URL", "").strip()
 OUT      = "signals.json"
 
+# Deriv classic ticks_history hosts, tried in order (one may be down).
+HOSTS = [
+    "ws.derivws.com",
+    "ws.binaryws.com",
+    "red.binaryws.com",
+    "ws.deriv.com",
+    "frontend.binaryws.com",
+]
+
 
 def get_candles():
-    url = f"wss://ws.derivws.com/websockets/v3?app_id={APP_ID}"
-    ws = websocket.create_connection(url, timeout=25)
-    ws.send(json.dumps({
-        "ticks_history": SYMBOL, "end": "latest", "count": COUNT,
-        "style": "candles", "granularity": GRAN,
-    }))
-    data = json.loads(ws.recv())
-    ws.close()
-    if "error" in data:
-        raise RuntimeError(data["error"]["message"])
-    return data["candles"]
+    last_err = None
+    for host in HOSTS:
+        url = f"wss://{host}/websockets/v3?app_id={APP_ID}"
+        try:
+            ws = websocket.create_connection(url, timeout=20)
+            ws.send(json.dumps({
+                "ticks_history": SYMBOL, "end": "latest", "count": COUNT,
+                "style": "candles", "granularity": GRAN,
+            }))
+            data = json.loads(ws.recv())
+            ws.close()
+            if "error" in data:
+                last_err = f"{host}: {data['error'].get('message')}"
+                continue
+            if "candles" in data:
+                print(f"data source OK via {host}")
+                return data["candles"]
+            last_err = f"{host}: unexpected keys {list(data.keys())}"
+        except Exception as e:
+            last_err = f"{host}: {type(e).__name__} {str(e)[:60]}"
+            continue
+    raise RuntimeError(f"all Deriv hosts unreachable - {last_err}")
 
 
 def ema(values, length):
@@ -120,4 +140,15 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    try:
+        build()
+    except Exception as e:
+        # Don't fail the whole workflow on a temporary data-source outage;
+        # record the status so the dashboard can show it, and let the next
+        # scheduled run retry automatically.
+        status = {"updated": int(time.time()), "symbol": SYMBOL,
+                  "status": "data_source_unreachable", "detail": str(e)[:200],
+                  "note": "PAPER-TRACK ONLY - will retry automatically"}
+        with open(OUT, "w") as f:
+            json.dump(status, f, indent=2)
+        print("WARN:", e)
