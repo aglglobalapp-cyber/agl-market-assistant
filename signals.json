@@ -1,5 +1,5 @@
 {
-  "updated": 1797871653,
+  "updated": 1797895103,
   "symbol": "R_75",
   "status": "data_source_unreachable",
   "detail": "all Deriv hosts unreachable - frontend.binaryws.com: WebSocketBadStatusException Handshake status 530 <none> -+-+- {'date': 'Mon, 21 Dec 2026",
