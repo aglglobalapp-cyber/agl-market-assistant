@@ -1,25 +1,19 @@
 {
-  "updated": 1797937905,
+  "updated": 1797938563,
   "symbol": "R_75",
-  "latest_price": 42357.5105,
+  "latest_price": 42526.7269,
   "current_signal": {
-    "time": 1797937800,
-    "type": "SELL",
-    "price": 42321.9914,
-    "rsi": 46.0
+    "time": 1797937920,
+    "type": "BUY",
+    "price": 42388.0231,
+    "rsi": 53.7
   },
   "signals": [
-    {
-      "time": 1797908820,
-      "type": "BUY",
-      "price": 42353.2144,
-      "rsi": 62.5
-    },
     {
       "time": 1797911820,
       "type": "SELL",
       "price": 42876.3893,
-      "rsi": 40.4
+      "rsi": 40.7
     },
     {
       "time": 1797914340,
@@ -116,16 +110,15 @@
       "type": "SELL",
       "price": 42321.9914,
       "rsi": 46.0
+    },
+    {
+      "time": 1797937920,
+      "type": "BUY",
+      "price": 42388.0231,
+      "rsi": 53.7
     }
   ],
   "trades": [
-    {
-      "entry_time": 1797908820,
-      "type": "BUY",
-      "entry": 42353.2144,
-      "exit": 42876.3893,
-      "points": 523.1749
-    },
     {
       "entry_time": 1797911820,
       "type": "SELL",
@@ -237,14 +230,21 @@
       "entry": 42379.2973,
       "exit": 42321.9914,
       "points": -57.3059
+    },
+    {
+      "entry_time": 1797937800,
+      "type": "SELL",
+      "entry": 42321.9914,
+      "exit": 42388.0231,
+      "points": -66.0317
     }
   ],
   "stats": {
     "closed_trades": 17,
-    "wins": 4,
-    "losses": 13,
-    "winrate_pct": 23.5,
-    "net_points": 779.4246
+    "wins": 3,
+    "losses": 14,
+    "winrate_pct": 17.6,
+    "net_points": 190.218
   },
   "note": "PAPER-TRACK ONLY - no real money, no auto-trade"
 }
