@@ -104,13 +104,29 @@ def stdev_roll(closes, window):
     return out
 
 
-def run(closes, p):
-    """Backtest one parameter set on a close series; returns rich metrics."""
-    ef = ema(closes, 9)
-    es = ema(closes, p["es"])
-    trend = ema(closes, p["trend"])
-    r = rsi(closes, 14)
-    vol = stdev_roll(closes, 20)
+def make_ctx(closes):
+    """Precompute everything that does NOT depend on the grid, once."""
+    return {"closes": closes, "ef": ema(closes, 9),
+            "r": rsi(closes, 14), "vol": stdev_roll(closes, 20),
+            "emacache": {}}
+
+
+def _ema_cached(ctx, length):
+    c = ctx["emacache"].get(length)
+    if c is None:
+        c = ema(ctx["closes"], length)
+        ctx["emacache"][length] = c
+    return c
+
+
+def run(ctx, p):
+    """Backtest one parameter set using precomputed context; rich metrics."""
+    closes = ctx["closes"]
+    ef = ctx["ef"]
+    es = _ema_cached(ctx, p["es"])
+    trend = _ema_cached(ctx, p["trend"])
+    r = ctx["r"]
+    vol = ctx["vol"]
     bmin, bmax = p["rsi_buy"]; smin, smax = p["rsi_sell"]
 
     signals = []
@@ -152,9 +168,9 @@ def main():
         print("Not enough history to train/test reliably."); return
 
     cut = int(n * 0.70)
-    train = closes[:cut]
-    test = closes[cut:]
-    print(f"TRAIN: {len(train)} candles  |  TEST: {len(test)} candles (out-of-sample)")
+    train = make_ctx(closes[:cut])
+    test = make_ctx(closes[cut:])
+    print(f"TRAIN: {cut} candles  |  TEST: {n-cut} candles (out-of-sample)")
     print("=" * 70)
 
     # parameter grid
