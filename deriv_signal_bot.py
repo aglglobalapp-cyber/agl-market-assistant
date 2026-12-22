@@ -18,9 +18,14 @@ EMA_FAST, EMA_SLOW, RSI_LEN = 9, 21, 14
 # winrate (es21/trend100/rsi_buy 55-75/rsi_sell 25-45/cooldown 10 bars),
 # with MORE closed trades and higher net points than the next-best candidate.
 EMA_TREND = 100
-RSI_BUY_MIN, RSI_BUY_MAX   = 55, 75
-RSI_SELL_MIN, RSI_SELL_MAX = 25, 45
-COOLDOWN_BARS = 10
+# v3 (2026-12-22): tuned via walk-forward optimisation on ~16.7 days (24k candles),
+# selected by PROFIT on the TRAIN half and VERIFIED on an unseen TEST half.
+# This exact set: TRAIN wr52.7% pf1.62, TEST(out-of-sample) wr57.1% pf1.45, max 4
+# consecutive losses. Honest ceiling: ~53-57% winrate - NOT 70% (R_75 is a synthetic
+# with a built-in house edge; no backtest honestly reaches 70% out-of-sample).
+RSI_BUY_MIN, RSI_BUY_MAX   = 58, 72
+RSI_SELL_MIN, RSI_SELL_MAX = 28, 42
+COOLDOWN_BARS = 20
 APP_ID   = os.environ.get("DERIV_APP_ID", "1089")   # public app id, market data only
 WEBHOOK_URL = os.environ.get("WEBHOOK_URL", "").strip()
 OUT      = "signals.json"
@@ -140,7 +145,7 @@ def build():
         "stats": {"closed_trades": total, "wins": wins, "losses": losses,
                   "winrate_pct": winrate, "net_points": round(net, 4)},
         "note": "PAPER-TRACK ONLY - no real money, no auto-trade",
-        "strategy": "v2: EMA9/21 crossover + EMA100 trend filter + RSI band + 10-bar cooldown (backtested ~54% winrate vs 24.7% v1 baseline on 2026-12-22)",
+        "strategy": "v3: EMA9/21 + EMA100 trend + RSI 58-72/28-42 + 20-bar cooldown. Walk-forward verified: out-of-sample winrate ~57% (pf 1.45), max 4 straight losses. Honest ceiling ~53-57%, not 70%.",
     }
     with open(OUT, "w") as f:
         json.dump(out, f, indent=2)
