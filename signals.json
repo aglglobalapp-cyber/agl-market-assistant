@@ -1,19 +1,19 @@
 {
-  "updated": 1797952378,
+  "updated": 1797962829,
   "symbol": "R_75",
-  "latest_price": 43113.8229,
+  "latest_price": 42878.8145,
   "current_signal": {
-    "time": 1797944220,
-    "type": "SELL",
-    "price": 42389.4841,
-    "rsi": 41.8
+    "time": 1797962760,
+    "type": "BUY",
+    "price": 42848.593,
+    "rsi": 70.1
   },
   "signals": [
     {
-      "time": 1797833400,
+      "time": 1797845820,
       "type": "SELL",
-      "price": 43966.7077,
-      "rsi": 40.7
+      "price": 43580.654,
+      "rsi": 41.9
     },
     {
       "time": 1797849720,
@@ -128,15 +128,27 @@
       "type": "SELL",
       "price": 42389.4841,
       "rsi": 41.8
+    },
+    {
+      "time": 1797958860,
+      "type": "SELL",
+      "price": 42630.4755,
+      "rsi": 41.0
+    },
+    {
+      "time": 1797962760,
+      "type": "BUY",
+      "price": 42848.593,
+      "rsi": 70.1
     }
   ],
   "trades": [
     {
-      "entry_time": 1797833400,
+      "entry_time": 1797845820,
       "type": "SELL",
-      "entry": 43966.7077,
+      "entry": 43580.654,
       "exit": 43629.4582,
-      "points": 337.2495
+      "points": -48.8042
     },
     {
       "entry_time": 1797849720,
@@ -263,14 +275,28 @@
       "entry": 42344.0567,
       "exit": 42389.4841,
       "points": -45.4274
+    },
+    {
+      "entry_time": 1797944220,
+      "type": "SELL",
+      "entry": 42389.4841,
+      "exit": 42630.4755,
+      "points": -240.9914
+    },
+    {
+      "entry_time": 1797958860,
+      "type": "SELL",
+      "entry": 42630.4755,
+      "exit": 42848.593,
+      "points": -218.1175
     }
   ],
   "stats": {
-    "closed_trades": 19,
-    "wins": 10,
-    "losses": 9,
-    "winrate_pct": 52.6,
-    "net_points": 745.305
+    "closed_trades": 21,
+    "wins": 9,
+    "losses": 12,
+    "winrate_pct": 42.9,
+    "net_points": -99.8576
   },
   "note": "PAPER-TRACK ONLY - no real money, no auto-trade",
   "strategy": "v3: EMA9/21 + EMA100 trend + RSI 58-72/28-42 + 20-bar cooldown. Walk-forward verified: out-of-sample winrate ~57% (pf 1.45), max 4 straight losses. Honest ceiling ~53-57%, not 70%."
