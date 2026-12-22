@@ -1,224 +1,250 @@
 {
-  "updated": 1797911964,
+  "updated": 1797937905,
   "symbol": "R_75",
-  "latest_price": 42916.8631,
+  "latest_price": 42357.5105,
   "current_signal": {
-    "time": 1797911820,
+    "time": 1797937800,
     "type": "SELL",
-    "price": 42876.3893,
-    "rsi": 40.4
+    "price": 42321.9914,
+    "rsi": 46.0
   },
   "signals": [
-    {
-      "time": 1797883860,
-      "type": "BUY",
-      "price": 42955.3659,
-      "rsi": 57.8
-    },
-    {
-      "time": 1797886080,
-      "type": "SELL",
-      "price": 42968.9665,
-      "rsi": 39.8
-    },
-    {
-      "time": 1797886800,
-      "type": "BUY",
-      "price": 43128.6117,
-      "rsi": 59.9
-    },
-    {
-      "time": 1797887280,
-      "type": "SELL",
-      "price": 42964.6755,
-      "rsi": 38.8
-    },
-    {
-      "time": 1797891120,
-      "type": "BUY",
-      "price": 42537.001,
-      "rsi": 53.3
-    },
-    {
-      "time": 1797894600,
-      "type": "SELL",
-      "price": 42947.2138,
-      "rsi": 37.4
-    },
-    {
-      "time": 1797896220,
-      "type": "BUY",
-      "price": 42992.6766,
-      "rsi": 56.1
-    },
-    {
-      "time": 1797896700,
-      "type": "SELL",
-      "price": 42863.4041,
-      "rsi": 41.2
-    },
-    {
-      "time": 1797898860,
-      "type": "BUY",
-      "price": 42854.4714,
-      "rsi": 55.5
-    },
-    {
-      "time": 1797899580,
-      "type": "SELL",
-      "price": 42723.8719,
-      "rsi": 41.3
-    },
-    {
-      "time": 1797903960,
-      "type": "BUY",
-      "price": 42091.1818,
-      "rsi": 60.9
-    },
-    {
-      "time": 1797905040,
-      "type": "SELL",
-      "price": 42023.0786,
-      "rsi": 41.7
-    },
-    {
-      "time": 1797906360,
-      "type": "BUY",
-      "price": 42044.8909,
-      "rsi": 61.0
-    },
-    {
-      "time": 1797908700,
-      "type": "SELL",
-      "price": 42220.1144,
-      "rsi": 46.3
-    },
     {
       "time": 1797908820,
       "type": "BUY",
       "price": 42353.2144,
-      "rsi": 62.8
+      "rsi": 62.5
     },
     {
       "time": 1797911820,
       "type": "SELL",
       "price": 42876.3893,
       "rsi": 40.4
+    },
+    {
+      "time": 1797914340,
+      "type": "BUY",
+      "price": 42780.3032,
+      "rsi": 55.2
+    },
+    {
+      "time": 1797915060,
+      "type": "SELL",
+      "price": 42653.4304,
+      "rsi": 40.5
+    },
+    {
+      "time": 1797915720,
+      "type": "BUY",
+      "price": 42808.8271,
+      "rsi": 59.7
+    },
+    {
+      "time": 1797923520,
+      "type": "SELL",
+      "price": 43369.2522,
+      "rsi": 42.1
+    },
+    {
+      "time": 1797924240,
+      "type": "BUY",
+      "price": 43469.7856,
+      "rsi": 56.5
+    },
+    {
+      "time": 1797924300,
+      "type": "SELL",
+      "price": 43380.8555,
+      "rsi": 45.3
+    },
+    {
+      "time": 1797924360,
+      "type": "BUY",
+      "price": 43492.9893,
+      "rsi": 56.9
+    },
+    {
+      "time": 1797924720,
+      "type": "SELL",
+      "price": 43424.7289,
+      "rsi": 49.5
+    },
+    {
+      "time": 1797925440,
+      "type": "BUY",
+      "price": 43490.968,
+      "rsi": 60.2
+    },
+    {
+      "time": 1797925980,
+      "type": "SELL",
+      "price": 43312.8226,
+      "rsi": 38.6
+    },
+    {
+      "time": 1797928740,
+      "type": "BUY",
+      "price": 43339.7272,
+      "rsi": 54.7
+    },
+    {
+      "time": 1797928980,
+      "type": "SELL",
+      "price": 43240.3654,
+      "rsi": 43.9
+    },
+    {
+      "time": 1797930300,
+      "type": "BUY",
+      "price": 43269.4892,
+      "rsi": 53.2
+    },
+    {
+      "time": 1797930480,
+      "type": "SELL",
+      "price": 43178.8664,
+      "rsi": 42.4
+    },
+    {
+      "time": 1797937020,
+      "type": "BUY",
+      "price": 42379.2973,
+      "rsi": 52.7
+    },
+    {
+      "time": 1797937800,
+      "type": "SELL",
+      "price": 42321.9914,
+      "rsi": 46.0
     }
   ],
   "trades": [
-    {
-      "entry_time": 1797883860,
-      "type": "BUY",
-      "entry": 42955.3659,
-      "exit": 42968.9665,
-      "points": 13.6006
-    },
-    {
-      "entry_time": 1797886080,
-      "type": "SELL",
-      "entry": 42968.9665,
-      "exit": 43128.6117,
-      "points": -159.6452
-    },
-    {
-      "entry_time": 1797886800,
-      "type": "BUY",
-      "entry": 43128.6117,
-      "exit": 42964.6755,
-      "points": -163.9362
-    },
-    {
-      "entry_time": 1797887280,
-      "type": "SELL",
-      "entry": 42964.6755,
-      "exit": 42537.001,
-      "points": 427.6745
-    },
-    {
-      "entry_time": 1797891120,
-      "type": "BUY",
-      "entry": 42537.001,
-      "exit": 42947.2138,
-      "points": 410.2128
-    },
-    {
-      "entry_time": 1797894600,
-      "type": "SELL",
-      "entry": 42947.2138,
-      "exit": 42992.6766,
-      "points": -45.4628
-    },
-    {
-      "entry_time": 1797896220,
-      "type": "BUY",
-      "entry": 42992.6766,
-      "exit": 42863.4041,
-      "points": -129.2725
-    },
-    {
-      "entry_time": 1797896700,
-      "type": "SELL",
-      "entry": 42863.4041,
-      "exit": 42854.4714,
-      "points": 8.9327
-    },
-    {
-      "entry_time": 1797898860,
-      "type": "BUY",
-      "entry": 42854.4714,
-      "exit": 42723.8719,
-      "points": -130.5995
-    },
-    {
-      "entry_time": 1797899580,
-      "type": "SELL",
-      "entry": 42723.8719,
-      "exit": 42091.1818,
-      "points": 632.6901
-    },
-    {
-      "entry_time": 1797903960,
-      "type": "BUY",
-      "entry": 42091.1818,
-      "exit": 42023.0786,
-      "points": -68.1032
-    },
-    {
-      "entry_time": 1797905040,
-      "type": "SELL",
-      "entry": 42023.0786,
-      "exit": 42044.8909,
-      "points": -21.8123
-    },
-    {
-      "entry_time": 1797906360,
-      "type": "BUY",
-      "entry": 42044.8909,
-      "exit": 42220.1144,
-      "points": 175.2235
-    },
-    {
-      "entry_time": 1797908700,
-      "type": "SELL",
-      "entry": 42220.1144,
-      "exit": 42353.2144,
-      "points": -133.1
-    },
     {
       "entry_time": 1797908820,
       "type": "BUY",
       "entry": 42353.2144,
       "exit": 42876.3893,
       "points": 523.1749
+    },
+    {
+      "entry_time": 1797911820,
+      "type": "SELL",
+      "entry": 42876.3893,
+      "exit": 42780.3032,
+      "points": 96.0861
+    },
+    {
+      "entry_time": 1797914340,
+      "type": "BUY",
+      "entry": 42780.3032,
+      "exit": 42653.4304,
+      "points": -126.8728
+    },
+    {
+      "entry_time": 1797915060,
+      "type": "SELL",
+      "entry": 42653.4304,
+      "exit": 42808.8271,
+      "points": -155.3967
+    },
+    {
+      "entry_time": 1797915720,
+      "type": "BUY",
+      "entry": 42808.8271,
+      "exit": 43369.2522,
+      "points": 560.4251
+    },
+    {
+      "entry_time": 1797923520,
+      "type": "SELL",
+      "entry": 43369.2522,
+      "exit": 43469.7856,
+      "points": -100.5334
+    },
+    {
+      "entry_time": 1797924240,
+      "type": "BUY",
+      "entry": 43469.7856,
+      "exit": 43380.8555,
+      "points": -88.9301
+    },
+    {
+      "entry_time": 1797924300,
+      "type": "SELL",
+      "entry": 43380.8555,
+      "exit": 43492.9893,
+      "points": -112.1338
+    },
+    {
+      "entry_time": 1797924360,
+      "type": "BUY",
+      "entry": 43492.9893,
+      "exit": 43424.7289,
+      "points": -68.2604
+    },
+    {
+      "entry_time": 1797924720,
+      "type": "SELL",
+      "entry": 43424.7289,
+      "exit": 43490.968,
+      "points": -66.2391
+    },
+    {
+      "entry_time": 1797925440,
+      "type": "BUY",
+      "entry": 43490.968,
+      "exit": 43312.8226,
+      "points": -178.1454
+    },
+    {
+      "entry_time": 1797925980,
+      "type": "SELL",
+      "entry": 43312.8226,
+      "exit": 43339.7272,
+      "points": -26.9046
+    },
+    {
+      "entry_time": 1797928740,
+      "type": "BUY",
+      "entry": 43339.7272,
+      "exit": 43240.3654,
+      "points": -99.3618
+    },
+    {
+      "entry_time": 1797928980,
+      "type": "SELL",
+      "entry": 43240.3654,
+      "exit": 43269.4892,
+      "points": -29.1238
+    },
+    {
+      "entry_time": 1797930300,
+      "type": "BUY",
+      "entry": 43269.4892,
+      "exit": 43178.8664,
+      "points": -90.6228
+    },
+    {
+      "entry_time": 1797930480,
+      "type": "SELL",
+      "entry": 43178.8664,
+      "exit": 42379.2973,
+      "points": 799.5691
+    },
+    {
+      "entry_time": 1797937020,
+      "type": "BUY",
+      "entry": 42379.2973,
+      "exit": 42321.9914,
+      "points": -57.3059
     }
   ],
   "stats": {
-    "closed_trades": 15,
-    "wins": 7,
-    "losses": 8,
-    "winrate_pct": 46.7,
-    "net_points": 1339.5774
+    "closed_trades": 17,
+    "wins": 4,
+    "losses": 13,
+    "winrate_pct": 23.5,
+    "net_points": 779.4246
   },
   "note": "PAPER-TRACK ONLY - no real money, no auto-trade"
 }
