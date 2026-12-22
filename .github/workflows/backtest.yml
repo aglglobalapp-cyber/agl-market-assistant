@@ -1,0 +1,15 @@
+name: AGL Backtest (strategy research, read-only)
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install websocket-client
+      - run: python backtest.py
