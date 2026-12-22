@@ -49,19 +49,24 @@ def pull_one(granularity, count, end):
     raise RuntimeError(f"pull failed (end={end}): {last_err}")
 
 
-def pull_history(granularity=60, batches=5, per=5000):
-    """Paginate backwards in time to assemble a large candle set."""
+def pull_history(granularity=60, batches=12, per=2000):
+    """Paginate backwards in time to assemble a large candle set.
+    Deriv caps a single candle request at ~2000 regardless of `count`,
+    so we walk backwards via the `end` cursor and merge, stopping only
+    when the window no longer moves into older data."""
     merged = {}
     end = "latest"
+    prev_oldest = None
     for i in range(batches):
         c = pull_one(granularity, per, end)
         for x in c:
             merged[int(x["epoch"])] = x
         oldest = min(int(x["epoch"]) for x in c)
         print(f"  batch {i+1}: +{len(c)} candles, oldest epoch {oldest}, total unique {len(merged)}")
+        if prev_oldest is not None and oldest >= prev_oldest:
+            break                 # no older data available
+        prev_oldest = oldest
         end = oldest - 1
-        if len(c) < per:          # no more history available
-            break
     out = [merged[k] for k in sorted(merged)]
     return out
 
@@ -139,7 +144,7 @@ def run(closes, p):
 
 def main():
     print("Pulling large history (paginated)...")
-    candles = pull_history(granularity=60, batches=5, per=5000)
+    candles = pull_history(granularity=60, batches=12, per=2000)
     closes = [float(c["close"]) for c in candles]
     n = len(closes)
     print(f"TOTAL: {n} candles (~{n/60/24:.1f} days)")
