@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """
-Backtest harness for the AGL Market Assistant signal bot.
-Pulls a LARGE batch of historical candles (runs only on GitHub Actions,
-where Deriv's hosts are reachable), then grid-searches EMA/RSI/trend-filter
-parameters to find a combination with a materially better winrate than the
-naive EMA(9/21)+RSI(50) crossover currently in production.
+Walk-forward TRAIN/TEST backtest for the AGL Market Assistant signal strategy.
 
-Nothing here trades real money - it only reads public historical market
-data and prints statistics. Output is read from the GitHub Actions log.
+Honest method (anti-overfitting):
+  1. Pull a LARGE history of R_75 1-min candles (paginated, ~2 weeks).
+  2. Split chronologically: first 70% = TRAIN, last 30% = TEST (unseen).
+  3. Grid-search parameters on TRAIN only, pick the best.
+  4. Re-run that SAME best parameter set on the untouched TEST slice.
+     If TEST winrate holds near TRAIN winrate -> the edge is real.
+     If TEST winrate collapses -> it was curve-fitting (overfit), not edge.
+
+Reads public market data only. No trading, no money. Output is read from the
+GitHub Actions log.
 """
 import json, os, statistics
 import websocket
@@ -24,26 +28,42 @@ HOSTS = [
 ]
 
 
-def pull(granularity, count):
+def pull_one(granularity, count, end):
     last_err = None
     for host, path in HOSTS:
         url = f"wss://{host}{path}?app_id={APP_ID}"
         try:
             ws = websocket.create_connection(url, timeout=25)
             ws.send(json.dumps({
-                "ticks_history": SYMBOL, "end": "latest", "count": count,
+                "ticks_history": SYMBOL, "end": end, "count": count,
                 "style": "candles", "granularity": granularity,
             }))
             data = json.loads(ws.recv())
             ws.close()
-            if "candles" in data:
-                print(f"pulled {len(data['candles'])} candles @ gran={granularity} via {host}")
+            if "candles" in data and data["candles"]:
                 return data["candles"]
-            last_err = f"{host}: {data.get('error', data)}"
+            last_err = f"{host}: {data.get('error', 'no candles')}"
         except Exception as e:
-            last_err = f"{host}: {type(e).__name__} {str(e)[:80]}"
+            last_err = f"{host}: {type(e).__name__} {str(e)[:70]}"
             continue
-    raise RuntimeError(f"pull failed gran={granularity}: {last_err}")
+    raise RuntimeError(f"pull failed (end={end}): {last_err}")
+
+
+def pull_history(granularity=60, batches=5, per=5000):
+    """Paginate backwards in time to assemble a large candle set."""
+    merged = {}
+    end = "latest"
+    for i in range(batches):
+        c = pull_one(granularity, per, end)
+        for x in c:
+            merged[int(x["epoch"])] = x
+        oldest = min(int(x["epoch"]) for x in c)
+        print(f"  batch {i+1}: +{len(c)} candles, oldest epoch {oldest}, total unique {len(merged)}")
+        end = oldest - 1
+        if len(c) < per:          # no more history available
+            break
+    out = [merged[k] for k in sorted(merged)]
+    return out
 
 
 def ema(values, length):
@@ -72,91 +92,108 @@ def rsi(closes, length):
     return out
 
 
-def rolling_stdev(closes, window):
+def stdev_roll(closes, window):
     out = [None] * len(closes)
     for i in range(window, len(closes)):
         out[i] = statistics.pstdev(closes[i - window:i])
     return out
 
 
-def backtest(closes, params):
-    ef_len, es_len, trend_len, rsi_len = params["ef"], params["es"], params["trend"], params["rsi_len"]
-    rsi_buy_min, rsi_buy_max = params["rsi_buy"]
-    rsi_sell_min, rsi_sell_max = params["rsi_sell"]
-    gap_mult = params["gap_mult"]
-    cooldown = params["cooldown"]
-
-    ef = ema(closes, ef_len)
-    es = ema(closes, es_len)
-    trend = ema(closes, trend_len)
-    r = rsi(closes, rsi_len)
-    vol = rolling_stdev(closes, 20)
+def run(closes, p):
+    """Backtest one parameter set on a close series; returns rich metrics."""
+    ef = ema(closes, 9)
+    es = ema(closes, p["es"])
+    trend = ema(closes, p["trend"])
+    r = rsi(closes, 14)
+    vol = stdev_roll(closes, 20)
+    bmin, bmax = p["rsi_buy"]; smin, smax = p["rsi_sell"]
 
     signals = []
-    last_sig_i = -10_000
+    last = -10_000
     for i in range(1, len(closes)):
-        if r[i] is None or vol[i] is None or i - last_sig_i < cooldown:
+        if r[i] is None or vol[i] is None or i - last < p["cooldown"]:
             continue
         up = ef[i] > es[i] and ef[i - 1] <= es[i - 1]
         dn = ef[i] < es[i] and ef[i - 1] >= es[i - 1]
-        gap_ok = vol[i] > 0 and abs(ef[i] - es[i]) > gap_mult * vol[i]
-        if up and gap_ok and closes[i] > trend[i] and rsi_buy_min <= r[i] <= rsi_buy_max:
-            signals.append((i, "BUY", closes[i]))
-            last_sig_i = i
-        elif dn and gap_ok and closes[i] < trend[i] and rsi_sell_min <= r[i] <= rsi_sell_max:
-            signals.append((i, "SELL", closes[i]))
-            last_sig_i = i
+        gap = vol[i] > 0 and abs(ef[i] - es[i]) > p["gap"] * vol[i]
+        if up and gap and closes[i] > trend[i] and bmin <= r[i] <= bmax:
+            signals.append((i, 1, closes[i])); last = i
+        elif dn and gap and closes[i] < trend[i] and smin <= r[i] <= smax:
+            signals.append((i, -1, closes[i])); last = i
 
-    wins = losses = 0
-    net = 0.0
-    for (i1, t1, p1), (i2, t2, p2) in zip(signals, signals[1:]):
-        direction = 1 if t1 == "BUY" else -1
-        pnl = direction * (p2 - p1)
+    wins = losses = 0; net = 0.0; gw = 0.0; gl = 0.0
+    cl = 0; maxcl = 0
+    for (i1, d1, p1), (i2, d2, p2) in zip(signals, signals[1:]):
+        pnl = d1 * (p2 - p1)
         net += pnl
-        wins += 1 if pnl > 0 else 0
-        losses += 1 if pnl <= 0 else 0
+        if pnl > 0:
+            wins += 1; gw += pnl; cl = 0
+        else:
+            losses += 1; gl += -pnl; cl += 1; maxcl = max(maxcl, cl)
     total = wins + losses
-    winrate = round(100 * wins / total, 1) if total else 0.0
-    return {"signals": len(signals), "closed": total, "wins": wins,
-            "winrate": winrate, "net_points": round(net, 2)}
+    wr = round(100 * wins / total, 1) if total else 0.0
+    pf = round(gw / gl, 2) if gl > 0 else (999.0 if gw > 0 else 0.0)
+    return {"wr": wr, "closed": total, "net": round(net, 1),
+            "pf": pf, "maxcl": maxcl}
 
 
 def main():
-    # ~3.5 days of 1-min candles (max single-request count on Deriv is 5000)
-    candles = pull(granularity=60, count=5000)
+    print("Pulling large history (paginated)...")
+    candles = pull_history(granularity=60, batches=5, per=5000)
     closes = [float(c["close"]) for c in candles]
-    print(f"backtest window: {len(closes)} candles (~{len(closes)/60:.1f} hours)")
+    n = len(closes)
+    print(f"TOTAL: {n} candles (~{n/60/24:.1f} days)")
+    if n < 4000:
+        print("Not enough history to train/test reliably."); return
 
-    baseline = backtest(closes, {"ef": 9, "es": 21, "trend": 21, "rsi_len": 14,
-                                  "rsi_buy": (50, 100), "rsi_sell": (0, 50),
-                                  "gap_mult": 0.0, "cooldown": 1})
-    print(f"BASELINE (current prod, no filters): {baseline}")
-    print("---")
+    cut = int(n * 0.70)
+    train = closes[:cut]
+    test = closes[cut:]
+    print(f"TRAIN: {len(train)} candles  |  TEST: {len(test)} candles (out-of-sample)")
+    print("=" * 70)
 
+    # parameter grid
     grid = []
     for es_len in (21, 34, 50):
         for trend_len in (50, 100, 150):
-            for rsi_buy in ((50, 100), (55, 75), (55, 70)):
-                for rsi_sell in ((0, 50), (25, 45), (30, 45)):
-                    for gap_mult in (0.0, 0.3, 0.6):
-                        for cooldown in (1, 5, 10):
-                            params = {"ef": 9, "es": es_len, "trend": trend_len,
-                                      "rsi_len": 14, "rsi_buy": rsi_buy,
-                                      "rsi_sell": rsi_sell, "gap_mult": gap_mult,
-                                      "cooldown": cooldown}
-                            res = backtest(closes, params)
-                            if res["closed"] >= 15:  # need enough sample size
-                                grid.append((params, res))
+            for rb in ((50, 100), (55, 75), (55, 70), (58, 72)):
+                for rs in ((0, 50), (25, 45), (28, 42), (30, 45)):
+                    for gap in (0.0, 0.3, 0.6):
+                        for cd in (5, 10, 15):
+                            grid.append({"es": es_len, "trend": trend_len,
+                                         "rsi_buy": rb, "rsi_sell": rs,
+                                         "gap": gap, "cooldown": cd})
 
-    # rank: prioritize winrate, but require a reasonable trade count so it's
-    # not just 1-2 lucky trades
-    grid.sort(key=lambda x: (x[1]["winrate"], x[1]["closed"]), reverse=True)
-    print(f"tested {len(grid)} parameter combinations with >=15 closed trades")
-    print("TOP 10 BY WINRATE:")
-    for params, res in grid[:10]:
-        print(f"  winrate={res['winrate']}% closed={res['closed']} net={res['net_points']} "
-              f"params=es{params['es']}/trend{params['trend']}/rsi_buy{params['rsi_buy']}/"
-              f"rsi_sell{params['rsi_sell']}/gap{params['gap_mult']}/cd{params['cooldown']}")
+    # baseline (current production v1 naive) on TRAIN and TEST for reference
+    base = {"es": 21, "trend": 21, "rsi_buy": (50, 100), "rsi_sell": (0, 50),
+            "gap": 0.0, "cooldown": 1}
+    print(f"BASELINE v1 naive -> TRAIN {run(train, base)}  |  TEST {run(test, base)}")
+    print("-" * 70)
+
+    # optimise on TRAIN only (require enough trades so it's not luck)
+    scored = []
+    for p in grid:
+        rtr = run(train, p)
+        if rtr["closed"] >= 30 and rtr["net"] > 0:
+            scored.append((p, rtr))
+    scored.sort(key=lambda x: (x[1]["wr"], x[1]["pf"], x[1]["closed"]), reverse=True)
+    print(f"Optimised on TRAIN: {len(scored)} candidates with >=30 trades & net>0")
+    print("-" * 70)
+
+    # for the TRAIN top 8, show the honest OUT-OF-SAMPLE TEST result
+    print("TOP TRAIN PARAMS  ->  held up on unseen TEST?")
+    for p, rtr in scored[:8]:
+        rte = run(test, p)
+        tag = "HOLDS" if rte["wr"] >= rtr["wr"] - 6 and rte["net"] > 0 else "OVERFIT"
+        print(f"  es{p['es']}/tr{p['trend']}/rb{p['rsi_buy']}/rs{p['rsi_sell']}/gap{p['gap']}/cd{p['cooldown']}")
+        print(f"      TRAIN wr{rtr['wr']}% n{rtr['closed']} pf{rtr['pf']} net{rtr['net']} maxLoss{rtr['maxcl']}"
+              f"  ||  TEST wr{rte['wr']}% n{rte['closed']} pf{rte['pf']} net{rte['net']} maxLoss{rte['maxcl']}  -> {tag}")
+
+    # also: current live v2 params, train+test, so we know if v2 still stands
+    v2 = {"es": 21, "trend": 100, "rsi_buy": (55, 75), "rsi_sell": (25, 45),
+          "gap": 0.0, "cooldown": 10}
+    print("-" * 70)
+    print(f"CURRENT LIVE v2 -> TRAIN {run(train, v2)}  |  TEST {run(test, v2)}")
 
 
 if __name__ == "__main__":
