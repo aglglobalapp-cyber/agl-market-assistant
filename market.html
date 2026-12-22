@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Market Signal · AGL-HQ</title>
+<link rel="icon" href="/icon.svg">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --bg:#070b12;--bg2:#0b111c;--panel:#111827;--panel2:#161f31;
+    --line:#1f2c44;--line2:#2a3a58;--txt:#e9eff8;--mut:#8a9ab4;--dim:#5a6b87;
+    --up:#2ec27e;--down:#f23d4c;--wait:#f5a524;--idle:#3a4968;--purple:#7c4dff;
+    --acc:#4c8dff;--accg:linear-gradient(135deg,#4c8dff,#7c4dff);
+  }
+  html,body{min-height:100%;}
+  body{font-family:"Segoe UI","Nirmala UI",system-ui,-apple-system,sans-serif;background:radial-gradient(1100px 600px at 50% -15%,#121a29,#070b12 62%);color:var(--txt);-webkit-font-smoothing:antialiased;padding:18px;max-width:1150px;margin:0 auto;}
+  a{color:inherit;text-decoration:none;}
+  .top{display:flex;align-items:center;gap:14px;margin-bottom:6px;flex-wrap:wrap;}
+  .logo{width:46px;height:46px;border-radius:12px;background:var(--accg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;letter-spacing:.5px;color:#fff;box-shadow:0 8px 24px rgba(76,141,255,.35);}
+  .ttl{font-size:21px;font-weight:700;}
+  .sub{font-size:12.5px;color:var(--mut);margin-top:1px;}
+  .spacer{flex:1;}
+  .back{border:1px solid var(--line2);background:var(--panel);color:var(--txt);padding:9px 16px;border-radius:10px;font-size:13.5px;cursor:pointer;transition:.15s;}
+  .back:hover{background:var(--panel2);border-color:var(--acc);}
+  .clk{font-size:13px;color:var(--mut);text-align:right;line-height:1.4;}
+  .clk b{color:var(--txt);font-size:15px;}
+  .demo{margin:16px 0;background:rgba(245,165,36,.10);border:1px solid rgba(245,165,36,.4);border-radius:12px;padding:11px 16px;font-size:13px;color:#f5c877;}
+  .demo b{color:var(--wait);}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px;}
+  @media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:480px){.grid{grid-template-columns:1fr;}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative;overflow:hidden;}
+  .card .lbl{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:7px;margin-bottom:10px;}
+  .card .big{font-size:30px;font-weight:800;letter-spacing:.3px;}
+  .card .note{font-size:11.5px;color:var(--dim);margin-top:7px;}
+  .sig .big{font-size:34px;}
+  .sig.buy{border-color:rgba(46,194,126,.5);}
+  .sig.buy .big{color:var(--up);}
+  .sig.sell{border-color:rgba(242,61,76,.5);}
+  .sig.sell .big{color:var(--down);}
+  .sig .pill{position:absolute;top:16px;right:16px;font-size:10.5px;padding:3px 9px;border-radius:20px;background:rgba(255,255,255,.06);color:var(--mut);}
+  .wr .big{color:var(--up);}
+  .wr.low .big{color:var(--wait);}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;}
+  .panel h3{font-size:14.5px;margin-bottom:4px;}
+  .strat{font-size:12.5px;color:var(--mut);line-height:1.5;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th{text-align:left;color:var(--mut);font-weight:600;font-size:11.5px;padding:8px 10px;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.4px;}
+  td{padding:9px 10px;border-bottom:1px solid var(--line);}
+  tr:last-child td{border-bottom:none;}
+  .tg{font-weight:700;padding:2px 9px;border-radius:7px;font-size:12px;}
+  .tg.BUY{background:rgba(46,194,126,.15);color:var(--up);}
+  .tg.SELL{background:rgba(242,61,76,.15);color:var(--down);}
+  .foot{font-size:12px;color:var(--dim);text-align:center;margin:14px 0 4px;}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--up);margin-right:6px;box-shadow:0 0 0 4px rgba(46,194,126,.12);}
+  .err{color:var(--down);}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="logo">AGL</div>
+    <div>
+      <div class="ttl">📈 Market Signal <span style="font-size:11px;color:var(--up);border:1px solid rgba(46,194,126,.4);padding:2px 8px;border-radius:20px;vertical-align:middle;margin-left:4px;">LIVE</span></div>
+      <div class="sub">AGL Market Assistant · Volatility 75 (R_75) · signal-only</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="clk" id="clk"></div>
+    <a class="back" href="/">← ড্যাশবোর্ড</a>
+  </div>
+
+  <div class="demo">⚠️ <b>PAPER-TRACK / DEMO</b> — এটা শুধু signal পরীক্ষা, কোনো real টাকা ছোঁয়া হয় না, auto-trade নেই। শুধু জেতার হার যাচাই করার জন্য।</div>
+
+  <div class="grid" id="stats">
+    <div class="card"><div class="lbl">লোড হচ্ছে…</div></div>
+  </div>
+
+  <div class="panel">
+    <h3>🧠 Strategy</h3>
+    <div class="strat" id="strat">—</div>
+  </div>
+
+  <div class="panel">
+    <h3 style="margin-bottom:12px;">📋 সাম্প্রতিক Signals</h3>
+    <div style="overflow-x:auto;"><table id="tbl"><thead><tr><th>সময়</th><th>Signal</th><th>Price</th><th>RSI</th></tr></thead><tbody id="tb"><tr><td colspan="4" style="color:var(--mut)">লোড হচ্ছে…</td></tr></tbody></table></div>
+  </div>
+
+  <div class="foot"><span class="dot"></span><span id="upd">—</span> · প্রতি 60 সেকেন্ডে অটো-আপডেট · ডেটা: GitHub Actions bot (প্রতি ৫ মিনিট)</div>
+
+<script>
+const RAW='https://raw.githubusercontent.com/aglglobalapp-cyber/agl-market-assistant/main/signals.json';
+const bd=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kuala_Lumpur',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false});
+const tm=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kuala_Lumpur',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+const dt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kuala_Lumpur',weekday:'short',day:'2-digit',month:'short'});
+function tick(){const n=new Date();document.getElementById('clk').innerHTML='<b>'+tm.format(n)+'</b><br>'+dt.format(n)+' · Pulau Indah';}
+tick();setInterval(tick,1000);
+
+function card(lbl,big,note,cls){return '<div class="card '+(cls||'')+'"><div class="lbl">'+lbl+'</div><div class="big">'+big+'</div>'+(note?'<div class="note">'+note+'</div>':'')+'</div>';}
+
+async function load(){
+  let d;
+  try{ d=await fetch(RAW,{cache:'no-store'}).then(r=>r.json()); }
+  catch(e){ document.getElementById('stats').innerHTML='<div class="card"><div class="lbl err">ডেটা আনতে সমস্যা</div><div class="note">'+e+'</div></div>'; return; }
+
+  if(d.status==='data_source_unreachable' || !d.stats){
+    document.getElementById('stats').innerHTML=card('⚠️ অবস্থা','অপেক্ষমাণ','Data source সাময়িক বন্ধ — পরের রানে অটো রিট্রাই হবে','');
+    document.getElementById('strat').textContent=d.note||'—';
+    document.getElementById('upd').textContent='আপডেট: '+(d.updated?bd.format(new Date(d.updated*1000)):'—');
+    return;
+  }
+
+  const s=d.stats, cur=d.current_signal;
+  const curCls = cur ? (cur.type==='BUY'?'buy':'sell') : '';
+  const curTxt = cur ? (cur.type==='BUY'?'BUY ▲ (Rise)':'SELL ▼ (Fall)') : '—';
+  const wrCls = s.winrate_pct>=50 ? '' : 'low';
+
+  document.getElementById('stats').innerHTML =
+    '<div class="card sig '+curCls+'"><span class="pill">বর্তমান</span><div class="lbl">🎯 সর্বশেষ Signal</div><div class="big">'+curTxt+'</div><div class="note">Price '+(cur?cur.price:'—')+' · RSI '+(cur?cur.rsi:'—')+'</div></div>'
+    + '<div class="card wr '+wrCls+'"><div class="lbl">🏆 Winrate</div><div class="big">'+s.winrate_pct+'%</div><div class="note">'+s.wins+' win / '+s.losses+' loss</div></div>'
+    + card('📊 Closed Trades', s.closed_trades, 'paper-track মোট', '')
+    + card('💠 Net Points', (s.net_points>=0?'+':'')+Math.round(s.net_points), 'R_75 points (demo)', '');
+
+  document.getElementById('strat').textContent = d.strategy || 'EMA + RSI signal strategy';
+
+  const rows=(d.signals||[]).slice().reverse().map(x=>
+    '<tr><td>'+bd.format(new Date(x.time*1000))+'</td><td><span class="tg '+x.type+'">'+x.type+'</span></td><td>'+x.price+'</td><td>'+x.rsi+'</td></tr>').join('');
+  document.getElementById('tb').innerHTML = rows || '<tr><td colspan="4" style="color:var(--mut)">কোনো signal নেই</td></tr>';
+
+  document.getElementById('upd').textContent='সর্বশেষ আপডেট: '+bd.format(new Date((d.updated||Date.now()/1000)*1000));
+}
+load();setInterval(load,60000);
+</script>
+</body>
+</html>
