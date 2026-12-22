@@ -16,20 +16,27 @@ APP_ID   = os.environ.get("DERIV_APP_ID", "1089")   # public app id, market data
 WEBHOOK_URL = os.environ.get("WEBHOOK_URL", "").strip()
 OUT      = "signals.json"
 
-# Deriv classic ticks_history hosts, tried in order (one may be down).
+# Deriv classic ticks_history hosts, tried in order (one may be down),
+# each with its WebSocket path. frontend.binaryws.com is kept last since
+# it's the one DerivAPI's own default client library falls back to.
+# api.derivws.com is Deriv's newer-generation gateway (added 2026-12-22
+# after the classic hosts went down with Cloudflare 530 errors) - its
+# request/response shape for ticks_history is unchanged per Deriv's own
+# migration notes, only the path differs.
 HOSTS = [
-    "ws.derivws.com",
-    "ws.binaryws.com",
-    "red.binaryws.com",
-    "ws.deriv.com",
-    "frontend.binaryws.com",
+    ("ws.derivws.com", "/websockets/v3"),
+    ("ws.binaryws.com", "/websockets/v3"),
+    ("red.binaryws.com", "/websockets/v3"),
+    ("ws.deriv.com", "/websockets/v3"),
+    ("frontend.binaryws.com", "/websockets/v3"),
+    ("api.derivws.com", "/trading/v1/options/ws/public"),
 ]
 
 
 def get_candles():
     last_err = None
-    for host in HOSTS:
-        url = f"wss://{host}/websockets/v3?app_id={APP_ID}"
+    for host, path in HOSTS:
+        url = f"wss://{host}{path}?app_id={APP_ID}"
         try:
             ws = websocket.create_connection(url, timeout=20)
             ws.send(json.dumps({
