@@ -1,43 +1,19 @@
 {
-  "updated": 1798187945,
+  "updated": 1798214374,
   "symbol": "R_75",
-  "latest_price": 42843.0847,
+  "latest_price": 42705.578,
   "current_signal": {
-    "time": 1798182960,
-    "type": "BUY",
-    "price": 43685.5953,
-    "rsi": 59.1
+    "time": 1798213560,
+    "type": "SELL",
+    "price": 42547.3354,
+    "rsi": 41.1
   },
   "signals": [
     {
-      "time": 1798069560,
+      "time": 1798097820,
       "type": "SELL",
-      "price": 43579.2387,
-      "rsi": 41.9
-    },
-    {
-      "time": 1798072140,
-      "type": "BUY",
-      "price": 43566.1879,
-      "rsi": 59.2
-    },
-    {
-      "time": 1798074000,
-      "type": "SELL",
-      "price": 43542.8308,
-      "rsi": 39.0
-    },
-    {
-      "time": 1798082340,
-      "type": "BUY",
-      "price": 43837.4517,
-      "rsi": 59.1
-    },
-    {
-      "time": 1798085940,
-      "type": "SELL",
-      "price": 43650.1705,
-      "rsi": 36.1
+      "price": 43977.6169,
+      "rsi": 39.5
     },
     {
       "time": 1798104660,
@@ -134,43 +110,33 @@
       "type": "BUY",
       "price": 43685.5953,
       "rsi": 59.1
+    },
+    {
+      "time": 1798200540,
+      "type": "SELL",
+      "price": 43411.4022,
+      "rsi": 41.3
+    },
+    {
+      "time": 1798203960,
+      "type": "SELL",
+      "price": 43383.2604,
+      "rsi": 41.3
+    },
+    {
+      "time": 1798213560,
+      "type": "SELL",
+      "price": 42547.3354,
+      "rsi": 41.1
     }
   ],
   "trades": [
     {
-      "entry_time": 1798069560,
+      "entry_time": 1798097820,
       "type": "SELL",
-      "entry": 43579.2387,
-      "exit": 43566.1879,
-      "points": 13.0508
-    },
-    {
-      "entry_time": 1798072140,
-      "type": "BUY",
-      "entry": 43566.1879,
-      "exit": 43542.8308,
-      "points": -23.3571
-    },
-    {
-      "entry_time": 1798074000,
-      "type": "SELL",
-      "entry": 43542.8308,
-      "exit": 43837.4517,
-      "points": -294.6209
-    },
-    {
-      "entry_time": 1798082340,
-      "type": "BUY",
-      "entry": 43837.4517,
-      "exit": 43650.1705,
-      "points": -187.2812
-    },
-    {
-      "entry_time": 1798085940,
-      "type": "SELL",
-      "entry": 43650.1705,
+      "entry": 43977.6169,
       "exit": 43271.5313,
-      "points": 378.6392
+      "points": 706.0856
     },
     {
       "entry_time": 1798104660,
@@ -276,14 +242,35 @@
       "entry": 43051.7781,
       "exit": 43685.5953,
       "points": -633.8172
+    },
+    {
+      "entry_time": 1798182960,
+      "type": "BUY",
+      "entry": 43685.5953,
+      "exit": 43411.4022,
+      "points": -274.1931
+    },
+    {
+      "entry_time": 1798200540,
+      "type": "SELL",
+      "entry": 43411.4022,
+      "exit": 43383.2604,
+      "points": 28.1418
+    },
+    {
+      "entry_time": 1798203960,
+      "type": "SELL",
+      "entry": 43383.2604,
+      "exit": 42547.3354,
+      "points": 835.925
     }
   ],
   "stats": {
-    "closed_trades": 20,
-    "wins": 10,
-    "losses": 10,
-    "winrate_pct": 50.0,
-    "net_points": 38.18
+    "closed_trades": 19,
+    "wins": 11,
+    "losses": 8,
+    "winrate_pct": 57.9,
+    "net_points": 1447.7085
   },
   "note": "PAPER-TRACK ONLY - no real money, no auto-trade",
   "strategy": "v3: EMA9/21 + EMA100 trend + RSI 58-72/28-42 + 20-bar cooldown. Walk-forward verified: out-of-sample winrate ~57% (pf 1.45), max 4 straight losses. Honest ceiling ~53-57%, not 70%."
