@@ -1,20 +1,14 @@
 {
-  "updated": 1798295239,
+  "updated": 1798311794,
   "symbol": "R_75",
-  "latest_price": 41163.6877,
+  "latest_price": 40460.9655,
   "current_signal": {
-    "time": 1798295160,
-    "type": "SELL",
-    "price": 41146.1708,
-    "rsi": 39.3
+    "time": 1798309320,
+    "type": "BUY",
+    "price": 40765.849,
+    "rsi": 59.8
   },
   "signals": [
-    {
-      "time": 1798182960,
-      "type": "BUY",
-      "price": 43685.5953,
-      "rsi": 59.1
-    },
     {
       "time": 1798200540,
       "type": "SELL",
@@ -80,16 +74,15 @@
       "type": "SELL",
       "price": 41146.1708,
       "rsi": 39.3
+    },
+    {
+      "time": 1798309320,
+      "type": "BUY",
+      "price": 40765.849,
+      "rsi": 59.8
     }
   ],
   "trades": [
-    {
-      "entry_time": 1798182960,
-      "type": "BUY",
-      "entry": 43685.5953,
-      "exit": 43411.4022,
-      "points": -274.1931
-    },
     {
       "entry_time": 1798200540,
       "type": "SELL",
@@ -159,14 +152,21 @@
       "entry": 41274.449,
       "exit": 41146.1708,
       "points": 128.2782
+    },
+    {
+      "entry_time": 1798295160,
+      "type": "SELL",
+      "entry": 41146.1708,
+      "exit": 40765.849,
+      "points": 380.3218
     }
   ],
   "stats": {
     "closed_trades": 11,
-    "wins": 4,
-    "losses": 7,
-    "winrate_pct": 36.4,
-    "net_points": -1634.9191
+    "wins": 5,
+    "losses": 6,
+    "winrate_pct": 45.5,
+    "net_points": -980.4042
   },
   "note": "PAPER-TRACK ONLY - no real money, no auto-trade",
   "strategy": "v3: EMA9/21 + EMA100 trend + RSI 58-72/28-42 + 20-bar cooldown. Walk-forward verified: out-of-sample winrate ~57% (pf 1.45), max 4 straight losses. Honest ceiling ~53-57%, not 70%."
