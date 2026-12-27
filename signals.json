@@ -1,20 +1,14 @@
 {
-  "updated": 1798336785,
+  "updated": 1798360865,
   "symbol": "R_75",
-  "latest_price": 40436.7595,
+  "latest_price": 42219.7473,
   "current_signal": {
-    "time": 1798334280,
-    "type": "SELL",
-    "price": 40719.1614,
-    "rsi": 41.1
+    "time": 1798359720,
+    "type": "BUY",
+    "price": 42154.2937,
+    "rsi": 61.3
   },
   "signals": [
-    {
-      "time": 1798222620,
-      "type": "SELL",
-      "price": 42913.795,
-      "rsi": 38.7
-    },
     {
       "time": 1798245120,
       "type": "BUY",
@@ -80,16 +74,27 @@
       "type": "SELL",
       "price": 40719.1614,
       "rsi": 41.1
+    },
+    {
+      "time": 1798344120,
+      "type": "BUY",
+      "price": 41183.2861,
+      "rsi": 64.6
+    },
+    {
+      "time": 1798346820,
+      "type": "BUY",
+      "price": 41227.7292,
+      "rsi": 60.0
+    },
+    {
+      "time": 1798359720,
+      "type": "BUY",
+      "price": 42154.2937,
+      "rsi": 61.3
     }
   ],
   "trades": [
-    {
-      "entry_time": 1798222620,
-      "type": "SELL",
-      "entry": 42913.795,
-      "exit": 43113.0829,
-      "points": -199.2879
-    },
     {
       "entry_time": 1798245120,
       "type": "BUY",
@@ -159,14 +164,35 @@
       "entry": 40680.5486,
       "exit": 40719.1614,
       "points": 38.6128
+    },
+    {
+      "entry_time": 1798334280,
+      "type": "SELL",
+      "entry": 40719.1614,
+      "exit": 41183.2861,
+      "points": -464.1247
+    },
+    {
+      "entry_time": 1798344120,
+      "type": "BUY",
+      "entry": 41183.2861,
+      "exit": 41227.7292,
+      "points": 44.4431
+    },
+    {
+      "entry_time": 1798346820,
+      "type": "BUY",
+      "entry": 41227.7292,
+      "exit": 42154.2937,
+      "points": 926.5645
     }
   ],
   "stats": {
-    "closed_trades": 11,
-    "wins": 4,
+    "closed_trades": 13,
+    "wins": 6,
     "losses": 7,
-    "winrate_pct": 36.4,
-    "net_points": -1735.0608
+    "winrate_pct": 46.2,
+    "net_points": -1028.89
   },
   "note": "PAPER-TRACK ONLY - no real money, no auto-trade",
   "strategy": "v3: EMA9/21 + EMA100 trend + RSI 58-72/28-42 + 20-bar cooldown. Walk-forward verified: out-of-sample winrate ~57% (pf 1.45), max 4 straight losses. Honest ceiling ~53-57%, not 70%."
