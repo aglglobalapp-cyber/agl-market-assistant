@@ -1,25 +1,19 @@
 {
-  "updated": 1798740690,
+  "updated": 1798760421,
   "symbol": "R_75",
-  "latest_price": 43192.3821,
+  "latest_price": 41042.9456,
   "current_signal": {
-    "time": 1798739460,
-    "type": "BUY",
-    "price": 43307.2931,
-    "rsi": 60.4
+    "time": 1798760220,
+    "type": "SELL",
+    "price": 41052.0649,
+    "rsi": 41.8
   },
   "signals": [
-    {
-      "time": 1798632060,
-      "type": "BUY",
-      "price": 43062.8312,
-      "rsi": 61.1
-    },
     {
       "time": 1798641960,
       "type": "SELL",
       "price": 43353.1108,
-      "rsi": 36.0
+      "rsi": 36.6
     },
     {
       "time": 1798649040,
@@ -104,16 +98,21 @@
       "type": "BUY",
       "price": 43307.2931,
       "rsi": 60.4
+    },
+    {
+      "time": 1798744920,
+      "type": "SELL",
+      "price": 42407.3891,
+      "rsi": 41.7
+    },
+    {
+      "time": 1798760220,
+      "type": "SELL",
+      "price": 41052.0649,
+      "rsi": 41.8
     }
   ],
   "trades": [
-    {
-      "entry_time": 1798632060,
-      "type": "BUY",
-      "entry": 43062.8312,
-      "exit": 43353.1108,
-      "points": 290.2796
-    },
     {
       "entry_time": 1798641960,
       "type": "SELL",
@@ -211,14 +210,28 @@
       "entry": 43657.8924,
       "exit": 43307.2931,
       "points": -350.5993
+    },
+    {
+      "entry_time": 1798739460,
+      "type": "BUY",
+      "entry": 43307.2931,
+      "exit": 42407.3891,
+      "points": -899.904
+    },
+    {
+      "entry_time": 1798744920,
+      "type": "SELL",
+      "entry": 42407.3891,
+      "exit": 41052.0649,
+      "points": 1355.3242
     }
   ],
   "stats": {
-    "closed_trades": 15,
+    "closed_trades": 16,
     "wins": 9,
-    "losses": 6,
-    "winrate_pct": 60.0,
-    "net_points": 1595.3037
+    "losses": 7,
+    "winrate_pct": 56.2,
+    "net_points": 1760.4443
   },
   "note": "PAPER-TRACK ONLY - no real money, no auto-trade",
   "strategy": "v3: EMA9/21 + EMA100 trend + RSI 58-72/28-42 + 20-bar cooldown. Walk-forward verified: out-of-sample winrate ~57% (pf 1.45), max 4 straight losses. Honest ceiling ~53-57%, not 70%."
