@@ -1,44 +1,14 @@
 {
-  "updated": 1798807354,
+  "updated": 1798835609,
   "symbol": "R_75",
-  "latest_price": 41761.13,
+  "latest_price": 41309.0081,
   "current_signal": {
-    "time": 1798801140,
+    "time": 1798832340,
     "type": "BUY",
-    "price": 41649.9877,
-    "rsi": 62.6
+    "price": 41269.0454,
+    "rsi": 59.1
   },
   "signals": [
-    {
-      "time": 1798690080,
-      "type": "BUY",
-      "price": 42379.3858,
-      "rsi": 60.1
-    },
-    {
-      "time": 1798701960,
-      "type": "BUY",
-      "price": 43190.8283,
-      "rsi": 58.0
-    },
-    {
-      "time": 1798705620,
-      "type": "BUY",
-      "price": 43683.4906,
-      "rsi": 60.6
-    },
-    {
-      "time": 1798713000,
-      "type": "SELL",
-      "price": 43268.0038,
-      "rsi": 39.6
-    },
-    {
-      "time": 1798719780,
-      "type": "BUY",
-      "price": 43349.6924,
-      "rsi": 60.0
-    },
     {
       "time": 1798726140,
       "type": "SELL",
@@ -140,44 +110,45 @@
       "type": "BUY",
       "price": 41649.9877,
       "rsi": 62.6
+    },
+    {
+      "time": 1798810680,
+      "type": "BUY",
+      "price": 42285.8292,
+      "rsi": 58.8
+    },
+    {
+      "time": 1798818300,
+      "type": "BUY",
+      "price": 41960.7523,
+      "rsi": 61.6
+    },
+    {
+      "time": 1798821360,
+      "type": "BUY",
+      "price": 41791.3196,
+      "rsi": 63.8
+    },
+    {
+      "time": 1798827120,
+      "type": "SELL",
+      "price": 41003.8664,
+      "rsi": 42.0
+    },
+    {
+      "time": 1798829100,
+      "type": "SELL",
+      "price": 40758.0319,
+      "rsi": 38.3
+    },
+    {
+      "time": 1798832340,
+      "type": "BUY",
+      "price": 41269.0454,
+      "rsi": 59.1
     }
   ],
   "trades": [
-    {
-      "entry_time": 1798690080,
-      "type": "BUY",
-      "entry": 42379.3858,
-      "exit": 43190.8283,
-      "points": 811.4425
-    },
-    {
-      "entry_time": 1798701960,
-      "type": "BUY",
-      "entry": 43190.8283,
-      "exit": 43683.4906,
-      "points": 492.6623
-    },
-    {
-      "entry_time": 1798705620,
-      "type": "BUY",
-      "entry": 43683.4906,
-      "exit": 43268.0038,
-      "points": -415.4868
-    },
-    {
-      "entry_time": 1798713000,
-      "type": "SELL",
-      "entry": 43268.0038,
-      "exit": 43349.6924,
-      "points": -81.6886
-    },
-    {
-      "entry_time": 1798719780,
-      "type": "BUY",
-      "entry": 43349.6924,
-      "exit": 43441.2769,
-      "points": 91.5845
-    },
     {
       "entry_time": 1798726140,
       "type": "SELL",
@@ -289,14 +260,56 @@
       "entry": 41763.8208,
       "exit": 41649.9877,
       "points": -113.8331
+    },
+    {
+      "entry_time": 1798801140,
+      "type": "BUY",
+      "entry": 41649.9877,
+      "exit": 42285.8292,
+      "points": 635.8415
+    },
+    {
+      "entry_time": 1798810680,
+      "type": "BUY",
+      "entry": 42285.8292,
+      "exit": 41960.7523,
+      "points": -325.0769
+    },
+    {
+      "entry_time": 1798818300,
+      "type": "BUY",
+      "entry": 41960.7523,
+      "exit": 41791.3196,
+      "points": -169.4327
+    },
+    {
+      "entry_time": 1798821360,
+      "type": "BUY",
+      "entry": 41791.3196,
+      "exit": 41003.8664,
+      "points": -787.4532
+    },
+    {
+      "entry_time": 1798827120,
+      "type": "SELL",
+      "entry": 41003.8664,
+      "exit": 40758.0319,
+      "points": 245.8345
+    },
+    {
+      "entry_time": 1798829100,
+      "type": "SELL",
+      "entry": 40758.0319,
+      "exit": 41269.0454,
+      "points": -511.0135
     }
   ],
   "stats": {
-    "closed_trades": 21,
-    "wins": 10,
-    "losses": 11,
-    "winrate_pct": 47.6,
-    "net_points": 552.8539
+    "closed_trades": 22,
+    "wins": 9,
+    "losses": 13,
+    "winrate_pct": 40.9,
+    "net_points": -1256.9603
   },
   "note": "PAPER-TRACK ONLY - no real money, no auto-trade",
   "strategy": "v3: EMA9/21 + EMA100 trend + RSI 58-72/28-42 + 20-bar cooldown. Walk-forward verified: out-of-sample winrate ~57% (pf 1.45), max 4 straight losses. Honest ceiling ~53-57%, not 70%."
